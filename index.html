@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>JELU — Politico Pro (Italia)</title>
+  <meta name="description" content="Dashboard di monitoraggio: senatori italiani e legislazione in tempo reale (fonte: dati.senato.it)" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇮🇹</text></svg>">
+  <!-- Tailwind via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Extra tiny polish */
+    .glass { backdrop-filter: blur(8px); background: rgba(255,255,255,.75) }
+    .card { border-radius: 1rem; box-shadow: 0 8px 24px rgba(0,0,0,.06) }
+    .chip { border-radius: 9999px; padding: .15rem .5rem; font-size: .75rem; }
+    .skeleton { animation: pulse 1.2s ease-in-out infinite; background: #eef2f7 }
+    @keyframes pulse {0%{opacity:.6} 50%{opacity:1} 100%{opacity:.6}}
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900">
+  <header class="sticky top-0 z-50 glass border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex items-center gap-3">
+      <div class="text-2xl font-bold">JELU <span class="text-slate-400">·</span> <span class="text-emerald-600">Politico Pro</span></div>
+      <div class="ml-auto text-xs text-slate-500">Aggiornato: <span id="lastUpdated">—</span></div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 pb-24">
+    <section class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="card p-4 bg-white">
+        <div class="text-sm text-slate-500 mb-2">Feed</div>
+        <h2 class="text-xl font-semibold">Disegni di legge (ultimi)</h2>
+        <div id="bills" class="mt-3 space-y-3">
+          <div class="skeleton h-6 w-3/4"></div>
+          <div class="skeleton h-6 w-2/3"></div>
+          <div class="skeleton h-6 w-1/2"></div>
+        </div>
+        <div class="mt-3 text-xs text-slate-500">Fonte: feed RSS <a href="https://www.senato.it/static/bgt/UltimiAtti/feedDDL.xml" target="_blank" class="underline">Senato — Ultimi Atti</a></div>
+      </div>
+
+      <div class="card p-4 bg-white md:col-span-2">
+        <div class="text-sm text-slate-500 mb-2">Ricerca</div>
+        <div class="flex flex-col md:flex-row gap-3">
+          <input id="search" placeholder="Cerca per nome, partito, regione…" class="w-full md:flex-1 rounded-xl border border-slate-300 px-4 py-2 outline-none focus:ring focus:ring-emerald-200" />
+          <select id="groupFilter" class="rounded-xl border border-slate-300 px-3 py-2">
+            <option value="">Tutti i gruppi</option>
+          </select>
+          <select id="regionFilter" class="rounded-xl border border-slate-300 px-3 py-2">
+            <option value="">Tutte le regioni</option>
+          </select>
+        </div>
+        <div id="senatorCount" class="mt-2 text-xs text-slate-500"></div>
+        <div id="senators" class="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Cards go here -->
+          <div class="skeleton h-40 rounded-xl"></div>
+          <div class="skeleton h-40 rounded-xl"></div>
+          <div class="skeleton h-40 rounded-xl"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-6 card p-4 bg-white">
+      <h3 class="text-lg font-semibold">Note, fonti e licenze</h3>
+      <p class="text-sm text-slate-600 mt-2">
+        Dati senatori e attività parlamentare da <a class="underline" href="https://dati.senato.it/" target="_blank">dati.senato.it</a> (licenza <a class="underline" href="https://creativecommons.org/licenses/by/3.0/" target="_blank">CC BY 3.0</a>). Feed “Ultimi Atti” da <a class="underline" href="https://www.senato.it/static/bgt/UltimiAtti/feedDDL.xml" target="_blank">senato.it</a>.
+      </p>
+    </section>
+  </main>
+
+  <!-- Modal -->
+  <div id="modal" class="fixed inset-0 hidden items-center justify-center bg-black/40 p-4">
+    <div class="card bg-white max-w-2xl w-full overflow-hidden">
+      <div class="flex items-center justify-between p-4 border-b">
+        <h4 id="modalTitle" class="text-xl font-semibold">Profilo</h4>
+        <button id="modalClose" class="px-3 py-1 text-sm rounded-lg border">Chiudi</button>
+      </div>
+      <div id="modalBody" class="p-4"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./assets/app.js"></script>
+</body>
+</html>

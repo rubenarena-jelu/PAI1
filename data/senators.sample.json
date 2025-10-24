@@ -1,0 +1,66 @@
+[
+  {
+    "uri": "http://dati.senato.it/senatore/422",
+    "firstName": "Maria Elisabetta",
+    "lastName": "Alberti Casellati",
+    "group": "FI-BP-PPE",
+    "region": "Veneto",
+    "photo": "https://www.senato.it/leg/19/BGT/Senatori/00000422.jpg"
+  },
+  {
+    "uri": "http://dati.senato.it/senatore/17811",
+    "firstName": "Ignazio",
+    "lastName": "La Russa",
+    "group": "FDI",
+    "region": "Lombardia",
+    "photo": "https://www.senato.it/leg/19/BGT/Senatori/00017811.jpg"
+  },
+  {
+    "uri": "http://dati.senato.it/senatore/29291",
+    "firstName": "Alessandro",
+    "lastName": "Alfieri",
+    "group": "PD-IDP",
+    "region": "Lombardia",
+    "photo": "https://www.senato.it/leg/19/BGT/Senatori/00029291.jpg"
+  },
+  {
+    "uri": "http://dati.senato.it/senatore/22910",
+    "firstName": "Maurizio",
+    "lastName": "Gasparri",
+    "group": "FI-BP-PPE",
+    "region": "Lazio",
+    "photo": "https://www.senato.it/leg/19/BGT/Senatori/00022910.jpg"
+  },
+  {
+    "uri": "http://dati.senato.it/senatore/30915",
+    "firstName": "Matteo",
+    "lastName": "Renzi",
+    "group": "IV-C-RE",
+    "region": "Toscana",
+    "photo": "https://www.senato.it/leg/19/BGT/Senatori/00030915.jpg"
+  },
+  {
+    "uri": "http://dati.senato.it/senatore/32586",
+    "firstName": "Ilaria",
+    "lastName": "Cucchi",
+    "group": "AVS",
+    "region": "Lazio",
+    "photo": "https://www.senato.it/leg/19/BGT/Senatori/00032586.jpg"
+  },
+  {
+    "uri": "http://dati.senato.it/senatore/32898",
+    "firstName": "Giulia",
+    "lastName": "Bongiorno",
+    "group": "LSP-PSd'Az",
+    "region": "Sicilia",
+    "photo": "https://www.senato.it/leg/19/BGT/Senatori/00032898.jpg"
+  },
+  {
+    "uri": "http://dati.senato.it/senatore/33946",
+    "firstName": "Ester",
+    "lastName": "Maccari",
+    "group": "M5S",
+    "region": "Campania",
+    "photo": "https://www.senato.it/leg/19/BGT/Senatori/00033946.jpg"
+  }
+]
